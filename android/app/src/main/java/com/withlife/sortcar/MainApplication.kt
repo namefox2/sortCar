@@ -1,4 +1,4 @@
-package com.sortcar
+package com.withlife.sortcar
 
 import android.app.Application
 import com.facebook.react.PackageList

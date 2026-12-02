@@ -3,6 +3,8 @@
 차량 사이즈와 화물(물류) 사이즈에 따라 배차 견적을 산출하는 안드로이드 앱입니다.
 **React Native (JavaScript)** 기반입니다.
 
+- 패키지 이름(applicationId): `com.withlife.sortcar`
+
 > 현재는 프로젝트 골격만 구성된 상태이며, 기능은 아직 구현되지 않았습니다.
 
 ## 폴더 구조
