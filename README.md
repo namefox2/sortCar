@@ -1,61 +1,36 @@
 # SortCar
 
 차량 사이즈와 화물(물류) 사이즈에 따라 배차 견적을 산출하는 안드로이드 앱입니다.
-**React Native (JavaScript)** 기반입니다.
+**Kotlin + Jetpack Compose** 기반 네이티브 안드로이드 프로젝트입니다.
 
 - 패키지 이름(applicationId): `com.withlife.sortcar`
+- minSdk 26 (Android 8.0) / targetSdk 36
 
 > 현재는 프로젝트 골격만 구성된 상태이며, 기능은 아직 구현되지 않았습니다.
 
 ## 폴더 구조
 
 ```
-.
-├── App.js                       # 앱 진입 컴포넌트
-├── index.js                     # React Native 등록
-├── src/
-│   ├── screens/
-│   │   ├── QuoteInputScreen.js  # 견적 입력 화면
-│   │   └── QuoteResultScreen.js # 견적 결과 화면
-│   ├── components/
-│   │   ├── VehicleSizeSelector.js # 차량 사이즈 선택
-│   │   └── CargoSizeInput.js      # 화물 사이즈 입력
-│   ├── constants/vehicles.js    # 차량 규격 데이터
-│   ├── services/quoteCalculator.js # 견적 계산 로직
-│   └── utils/                   # 공통 유틸
-├── __tests__/                   # Jest 테스트
-└── android/                     # 안드로이드 네이티브 프로젝트 (Android Studio에서 열기)
+app/src/main/java/com/withlife/sortcar/
+├── MainActivity.kt                  # 앱 진입점
+├── ui/
+│   ├── navigation/SortCarNavHost.kt # 화면 이동 (입력 -> 결과)
+│   ├── screen/
+│   │   ├── QuoteInputScreen.kt      # 견적 입력 화면
+│   │   └── QuoteResultScreen.kt     # 견적 결과 화면
+│   ├── component/
+│   │   ├── VehicleSizeSelector.kt   # 차량 사이즈 선택
+│   │   └── CargoSizeInput.kt        # 화물 사이즈 입력
+│   └── theme/Theme.kt               # 앱 테마
+├── data/
+│   ├── model/                       # Vehicle, Cargo, Quote 데이터 클래스
+│   └── VehicleSpecs.kt              # 차량 규격 데이터
+└── domain/QuoteCalculator.kt        # 견적 계산 로직
 ```
-
-## 개발 환경 준비
-
-- Node.js 22.11 이상
-- JDK 17 이상 (Android Studio 내장 JDK 사용 가능)
-- Android Studio + Android SDK
-- 참고: https://reactnative.dev/docs/set-up-your-environment
 
 ## 실행 방법
 
-1. 의존성 설치 (최초 1회)
+1. Android Studio에서 **File > Open** 으로 이 저장소 루트 폴더를 엽니다.
+2. Gradle Sync가 끝나면 에뮬레이터/기기를 선택하고 **Run** 버튼을 누릅니다.
 
-   ```sh
-   npm install
-   ```
-
-2. Metro 번들러 실행
-
-   ```sh
-   npm start
-   ```
-
-3. 앱 실행 (에뮬레이터 실행 또는 기기 연결 후, 다른 터미널에서)
-
-   ```sh
-   npm run android
-   ```
-
-### Android Studio에서 열기
-
-- **File > Open** 에서 저장소 루트가 아닌 **`android/` 폴더**를 선택합니다.
-- 반드시 먼저 `npm install`을 해야 Gradle Sync가 성공합니다 (`node_modules` 안의 React Native Gradle 플러그인을 사용).
-- Metro(`npm start`)를 띄운 상태에서 Android Studio의 Run 버튼으로 실행할 수 있습니다.
+별도의 설치 명령은 필요 없습니다. 의존성은 Gradle Sync 때 자동으로 내려받습니다.
